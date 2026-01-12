@@ -1,0 +1,57 @@
+:root { 
+    --cyan: #d1ecec; 
+    --magenta: #ff00ff; 
+    --amber: #FFC200;
+    --red: #ff0000; 
+    --orange: #ff8800;
+    --green: #00ff00;
+    --bg-dark: rgba(0, 5, 5, 0.98); 
+}
+
+body { margin: 0; background: #000; color: var(--cyan); font-family: 'Orbitron', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+
+#game-wrapper { position: relative; width: 640px; height: 480px; }
+
+/* Başlatma Ekranı Fix: Tam Merkezleme */
+#start-screen { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    background: var(--bg-dark); z-index: 1000; 
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    border: 2px solid var(--cyan); box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+.terminal-loader { display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; }
+.neon-text-main { font-weight: 900; font-size: 34px; text-shadow: 0 0 15px var(--cyan); margin: 0 0 10px 0; }
+
+/* Dolan Bar */
+.loading-bar-border { width: 300px; height: 10px; border: 1px solid var(--cyan); padding: 2px; margin: 20px 0; }
+#loading-bar-fill { width: 0%; height: 100%; background: var(--cyan); box-shadow: 0 0 15px var(--cyan); transition: width 0.1s linear; }
+#boot-status { font-size: 10px; letter-spacing: 2px; color: var(--cyan); opacity: 0.8; }
+
+#start-btn { 
+    background: transparent; color: var(--cyan); border: 2px solid var(--cyan); 
+    padding: 15px 45px; cursor: pointer; font-weight: 900; letter-spacing: 3px;
+    text-shadow: 0 0 10px var(--cyan); transition: 0.3s; margin-top: 25px;
+}
+#start-btn:hover { background: var(--cyan); color: #000; box-shadow: 0 0 40px var(--cyan); }
+
+/* HUD Üst Panel */
+#ui-overlay { position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: 100; display: flex; flex-direction: column; justify-content: space-between; padding: 15px; box-sizing: border-box; }
+.hud-top { display: flex; justify-content: space-between; width: 100%; }
+
+.hud-box { 
+    background: rgba(0, 10, 10, 0.95); border-left: 5px solid var(--cyan); 
+    padding: 10px 15px; width: 110px; box-sizing: border-box; 
+}
+
+.label { display: block; font-size: 8px; font-weight: 900; color: var(--cyan); margin-bottom: 3px; letter-spacing: 1px; }
+#speed-label { font-size: 13px; font-weight: 900; text-shadow: 0 0 10px var(--cyan); }
+.status-btn { border-left-color: var(--magenta); color: var(--magenta); } 
+#status-text { font-weight: 900; text-shadow: 0 0 10px var(--magenta); font-size: 13px; }
+
+/* Skor Alanı */
+.hud-bottom { display: flex; justify-content: center; }
+.score-display { border-left: none; border-bottom: 6px solid var(--magenta); min-width: 220px; text-align: center; }
+#score { font-family: 'Share Tech Mono'; font-size: 25px; font-weight: 900; color: var(--magenta); text-shadow: 0 0 15px var(--magenta); }
+
+.output_canvas { width: 640px; height: 480px; display: block; filter: contrast(1.1) brightness(1.1); }

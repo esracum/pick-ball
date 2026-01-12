@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>TREASURANA NEON v30.0 - ALIGNMENT FIX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="game-wrapper">
+        <div id="start-screen">
+            <div class="terminal-loader">
+                
+                <p id="boot-status">INITIALIZING GAME...</p>
+                
+                <div class="loading-bar-border">
+                    <div id="loading-bar-fill"></div>
+                </div>
+
+                <button id="start-btn" style="display: none;">START GAME</button>
+            </div>
+        </div>
+
+        <div id="ui-overlay" style="display: none;">
+            <div class="hud-top">
+                <div class="hud-box side-box" id="mode-box">
+                    <span class="label">MODE</span>
+                    <span id="speed-label">NORMAL</span>
+                </div>
+                
+                <div style="flex-grow: 1;"></div> 
+
+                <div class="hud-box side-box status-btn" id="status-box">
+                    <span class="label">COMMAND</span>
+                    <span id="status-text">BAŞLAT</span>
+                </div>
+            </div>
+            
+            <div class="hud-bottom">
+                <div class="hud-box score-display">
+                    <span class="label">SCORE</span>
+                    <div id="score">0000</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="game-container">
+            <video class="input_video" style="display:none"></video>
+            <canvas class="output_canvas"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
